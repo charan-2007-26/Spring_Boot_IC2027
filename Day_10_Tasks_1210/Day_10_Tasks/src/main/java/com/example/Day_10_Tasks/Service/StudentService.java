@@ -32,4 +32,8 @@ public class StudentService {
     public StudentEntity updateStudent(int id,StudentEntity student){
       return  dao.updateStudent(id,student);
     }
+    //delete student using ID
+    public void deleteStudent(int id){
+     dao.deleteStudent(id);
+   }
 }

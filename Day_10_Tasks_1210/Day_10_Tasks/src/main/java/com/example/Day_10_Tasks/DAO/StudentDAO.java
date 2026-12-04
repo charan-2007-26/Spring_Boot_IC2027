@@ -38,5 +38,9 @@ public class StudentDAO {
 
       return  repository.save(newData);
     }
+    //delete student using ID
+    public void deleteStudent(int id){
+    repository.deleteById(id);
+   }
     
 }

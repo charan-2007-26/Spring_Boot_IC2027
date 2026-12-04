@@ -2,6 +2,7 @@ package com.example.Day_10_Tasks.Controller;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,12 +38,17 @@ public class StudentController {
         return service.getStudentByID(id);
     }
     //Update student details by id
-     //update student age
     @PutMapping ("/update/{id}")
     public String updateStudent(@PathVariable int id,@RequestBody StudentEntity student){
        service.updateStudent(id,student);
        return "Updated Successfull";
     }
+   //delete student by id
+   @DeleteMapping ("/deleteStudent/{id}")
+   public void deleteStudent(@PathVariable int id){
+     service.deleteStudent(id);
+   
+   }
 
     
 }
