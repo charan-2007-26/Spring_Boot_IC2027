@@ -3,8 +3,6 @@ package com.example.Day_10_Tasks.Service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import com.example.Day_10_Tasks.DAO.StudentDAO;
 import com.example.Day_10_Tasks.Model.StudentEntity;
@@ -35,5 +33,13 @@ public class StudentService {
     //delete student using ID
     public void deleteStudent(int id){
      dao.deleteStudent(id);
+   }
+   //get students by department
+   public List<StudentEntity> studentbyDept(String department){
+    return dao.studentbyDept(department);
+   }
+   //get student details by fee status
+    public List<StudentEntity> feeStatus(String feeStatus){
+    return dao.feeStatus(feeStatus);
    }
 }

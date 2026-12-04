@@ -1,6 +1,11 @@
 package com.example.Day_10_Tasks.Model;
 
+import java.time.LocalDate;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -8,18 +13,44 @@ import jakarta.persistence.Table;
 @Table (name="students")
 public class StudentEntity {
     @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
+    @Column (nullable = false)
     private String student_name;
+    @Column (nullable = false, unique = true)
     private String email;
+    @Column (nullable = false)
     private String phone_number;
+    @Column (nullable = false)
     private String department;
+    @Column (nullable = false)
     private int year;
-    private int admission_date;
+    @Column (nullable = false)
+    private LocalDate admission_date;
+    
+    private String feeStatus;
+    //constructor parameterized
+    public StudentEntity(int id, String student_name, String email, String phone_number, String department, int year,
+            LocalDate admission_date, String feeStatus) {
+        this.id = id;
+        this.student_name = student_name;
+        this.email = email;
+        this.phone_number = phone_number;
+        this.department = department;
+        this.year = year;
+        this.admission_date = admission_date;
+        this.feeStatus = feeStatus;
+    }
+    //non parameterized
+    public StudentEntity() {
+    }
+
+
     //adding getters and setters to accesses
     public int getId() {
         return id;
     }
+    
     public void setId(int id) {
         this.id = id;
     }
@@ -53,12 +84,19 @@ public class StudentEntity {
     public void setYear(int year) {
         this.year = year;
     }
-    public int getAdmission_date() {
+    public LocalDate getAdmission_date() {
         return admission_date;
     }
-    public void setAdmission_date(int admission_date) {
+    public void setAdmission_date(LocalDate admission_date) {
         this.admission_date = admission_date;
     }
+    public String getFeeStatus() {
+        return feeStatus;
+    }
+    public void setFeeStatus(String feeStatus) {
+        this.feeStatus = feeStatus;
+    }
+    
 
     
 }

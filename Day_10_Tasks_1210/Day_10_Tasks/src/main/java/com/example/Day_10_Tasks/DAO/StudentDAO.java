@@ -35,12 +35,21 @@ public class StudentDAO {
         newData.setDepartment(student.getDepartment());
         newData.setYear(student.getYear());
         newData.setAdmission_date(student.getAdmission_date());
-
+        newData.setFeeStatus(student.getFeeStatus());
       return  repository.save(newData);
     }
     //delete student using ID
     public void deleteStudent(int id){
     repository.deleteById(id);
+   }
+   //get student by department
+   public List<StudentEntity> studentbyDept(String department){
+    return repository.findByDepartment(department);
+
+   }
+   //get studesnts by fee status
+    public List<StudentEntity> feeStatus(String feeStatus){
+    return repository.findByFeeStatus(feeStatus);
    }
     
 }

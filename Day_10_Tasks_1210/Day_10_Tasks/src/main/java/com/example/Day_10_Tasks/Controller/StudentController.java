@@ -49,6 +49,16 @@ public class StudentController {
      service.deleteStudent(id);
    
    }
+   //displaying students by department
+   @GetMapping ("department/{department}")
+   public List<StudentEntity> studentbyDept(@PathVariable String department){
+    return service.studentbyDept(department);
+   }
+   //get students by fee Status
+   @GetMapping ("fee_Status/{feeStatus}")
+   public List<StudentEntity> feeStatus(@PathVariable String feeStatus){
+    return service.feeStatus(feeStatus);
+   }
 
     
 }
