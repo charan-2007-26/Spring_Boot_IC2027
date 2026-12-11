@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,85 +6,367 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Management System</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Student Management System</h1>
-            <p>Connected to Spring Boot API (<code>https://your-app.onrender.com/students</code>)</p>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Student<span>Hub</span></h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+            <button class="nav-link" data-page="add">
+                <span>＋</span> Add Student
+            </button>
+            <button class="nav-link" data-page="students">
+                <span>☷</span> Students List
+            </button>
+
+            <p class="menu-label">STUDENT OPERATIONS</p>
+
+            <button class="nav-link" data-page="search">
+                <span>⌕</span> Search Student
+            </button>
+            <button class="nav-link" data-page="update">
+                <span>✎</span> Update Student
+            </button>
+            <button class="nav-link" data-page="delete">
+                <span>⌫</span> Delete Student
+            </button>
+            <button class="nav-link" data-page="deleteAll">
+                <span>⚠</span> Delete All
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="online-dot"></div>
+            <div>
+                <strong>Backend API</strong>
+                <small>Spring Boot Connection</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">STUDENT MANAGEMENT PORTAL</p>
+                <h1 id="pageHeading">Dashboard Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="live-status"><span></span> System Online</span>
+                <div class="profile-avatar">C</div>
+            </div>
         </header>
 
-        <!-- Notification Banner -->
         <div id="statusMessage" class="status hidden"></div>
 
-        <!-- Add / Update Student Form -->
-        <section class="card">
-            <h2 id="formTitle">Add New Student</h2>
-            <form id="studentForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="studentId">Student ID</label>
-                        <input type="number" id="studentId" placeholder="Enter unique ID" min="1" required>
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+            <div class="welcome-card">
+                <div>
+                    <p class="welcome-tag">WELCOME TO STUDENTHUB</p>
+                    <h2>Manage students.<br>Make administration simple.</h2>
+                    <p>A centralized platform to create, view, search, update and manage student records.</p>
+                    <button class="btn btn-light" onclick="showPage('students')">
+                        Explore Students →
+                    </button>
+                </div>
+                <div class="welcome-art">🎓</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Operations</h2>
+                    <p>Choose an operation to get started.</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+                <button class="quick-card" onclick="showPage('add')">
+                    <span class="quick-icon purple">＋</span>
+                    <strong>Add Student</strong>
+                    <small>Create a new student record</small>
+                    <span class="card-arrow">→</span>
+                </button>
+
+                <button class="quick-card" onclick="showPage('students')">
+                    <span class="quick-icon blue">☷</span>
+                    <strong>View Students</strong>
+                    <small>Retrieve all student records</small>
+                    <span class="card-arrow">→</span>
+                </button>
+
+                <button class="quick-card" onclick="showPage('search')">
+                    <span class="quick-icon green">⌕</span>
+                    <strong>Search Student</strong>
+                    <small>Find a student using ID</small>
+                    <span class="card-arrow">→</span>
+                </button>
+
+                <button class="quick-card" onclick="showPage('update')">
+                    <span class="quick-icon orange">✎</span>
+                    <strong>Update Student</strong>
+                    <small>Modify existing student details</small>
+                    <span class="card-arrow">→</span>
+                </button>
+            </div>
+
+            <div class="info-card">
+                <div>
+                    <h3>Project Architecture</h3>
+                    <p>Frontend communicates with a Spring Boot REST API, which stores student records in a MySQL-compatible TiDB database.</p>
+                </div>
+                <div class="tech-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                    <span>Java</span><span>Spring Boot</span><span>MySQL / TiDB</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADD STUDENT PAGE -->
+        <section class="page" id="add">
+            <div class="page-intro">
+                <span class="intro-icon purple">＋</span>
+                <div>
+                    <h2>Add New Student</h2>
+                    <p>Enter the student's information to create a new record.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3 id="formTitle">Student Information</h3>
+                <p class="muted">Please complete all the required fields.</p>
+
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="number" id="studentId" placeholder="Enter unique ID" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Student Name</label>
+                            <input type="text" id="name" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" placeholder="e.g. Computer Science" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" placeholder="Enter age" min="1" max="100" required>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="name">Student Name</label>
-                        <input type="text" id="name" placeholder="Enter student name" required>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel Edit</button>
                     </div>
-                    <div class="form-group">
-                        <label for="department">Department</label>
-                        <input type="text" id="department" placeholder="e.g., CSE, ECE" required>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW ALL STUDENTS PAGE -->
+        <section class="page" id="students">
+            <div class="page-intro">
+                <span class="intro-icon blue">☷</span>
+                <div>
+                    <h2>Students Directory</h2>
+                    <p>View and manage all registered student records.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="table-header">
+                    <div>
+                        <h3>All Student Records</h3>
+                        <p class="muted">Live data retrieved from your backend API.</p>
                     </div>
-                    <div class="form-group">
-                        <label for="age">Age</label>
-                        <input type="number" id="age" placeholder="Enter age" min="1" max="100" required>
-                    </div>
+                    <button id="refreshBtn" class="btn btn-outline">↻ Refresh</button>
                 </div>
 
-                <div class="form-actions">
-                    <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
-                    <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT ID</th>
+                                <th>NAME</th>
+                                <th>DEPARTMENT</th>
+                                <th>AGE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr><td colspan="5" class="text-center">Loading students...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-            </form>
-        </section>
-
-        <!-- Search By ID & Bulk Actions -->
-        <section class="card toolbar-card">
-            <div class="search-box">
-                <input type="number" id="searchIdInput" placeholder="Search by Student ID...">
-                <button id="searchBtn" class="btn btn-primary">Search</button>
-                <button id="resetSearchBtn" class="btn btn-outline">Show All</button>
-            </div>
-            <button id="deleteAllBtn" class="btn btn-delete">Delete All Students</button>
-        </section>
-
-        <!-- Students Data Table -->
-        <section class="card">
-            <div class="table-header">
-                <h2>Students List</h2>
-                <button id="refreshBtn" class="btn btn-outline">Refresh</button>
-            </div>
-            
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Department</th>
-                            <th>Age</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentsTableBody">
-                        <tr>
-                            <td colspan="5" class="text-center">Loading students...</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </section>
-    </div>
 
-    <script src="app.js"></script>
+        <!-- SEARCH STUDENT PAGE -->
+        <section class="page" id="search">
+            <div class="page-intro">
+                <span class="intro-icon green">⌕</span>
+                <div>
+                    <h2>Search Student</h2>
+                    <p>Find a specific student using their unique ID.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Find Student Record</h3>
+                <p class="muted">Enter the student ID you want to search for.</p>
+
+                <div class="search-row">
+                    <input type="number" id="searchIdInput" placeholder="Enter Student ID">
+                    <button id="searchBtn" class="btn btn-primary">Search Student</button>
+                    <button id="resetSearchBtn" class="btn btn-outline">Show All</button>
+                </div>
+
+                <div class="table-wrapper search-results">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Name</th><th>Department</th><th>Age</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="searchResultsBody">
+                            <tr><td colspan="5" class="text-center">Search for a student to see results.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPDATE STUDENT PAGE -->
+        <section class="page" id="update">
+            <div class="page-intro">
+                <span class="intro-icon orange">✎</span>
+                <div>
+                    <h2>Update Student</h2>
+                    <p>Modify an existing student's information.</p>
+                </div>
+            </div>
+
+            <div class="content-card instruction-card">
+                <div class="instruction-icon">💡</div>
+                <div>
+                    <h3>How to update a student</h3>
+                    <ol>
+                        <li>Open the Students List page.</li>
+                        <li>Find the student you want to modify.</li>
+                        <li>Click the <strong>Edit</strong> button in that student's row.</li>
+                        <li>Update the details and click <strong>Update Student</strong>.</li>
+                    </ol>
+                    <button class="btn btn-primary" onclick="showPage('students')">Go to Students List →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELETE ONE STUDENT PAGE -->
+        <section class="page" id="delete">
+            <div class="page-intro">
+                <span class="intro-icon red">⌫</span>
+                <div>
+                    <h2>Delete Student</h2>
+                    <p>Remove an individual student record using their ID.</p>
+                </div>
+            </div>
+
+            <div class="content-card danger-card">
+                <h3>Delete a Student Record</h3>
+                <p class="muted">This action permanently removes the selected record.</p>
+
+                <div class="search-row">
+                    <input type="number" id="deleteIdInput" placeholder="Enter Student ID">
+                    <button id="deleteByIdBtn" class="btn btn-danger">Delete Student</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELETE ALL PAGE -->
+        <section class="page" id="deleteAll">
+            <div class="page-intro">
+                <span class="intro-icon red">⚠</span>
+                <div>
+                    <h2>Delete All Students</h2>
+                    <p>Bulk removal of all student records.</p>
+                </div>
+            </div>
+
+            <div class="content-card danger-card">
+                <div class="danger-symbol">!</div>
+                <h3>Delete All Student Records?</h3>
+                <p class="muted">This operation will permanently delete every student record in the database. This cannot be undone.</p>
+                <button id="deleteAllBtn" class="btn btn-danger">Delete All Students</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>StudentHub · Student Management System</span>
+            <span>Built with Java & Spring Boot</span>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const pageTitles = {
+        dashboard: "Dashboard Overview",
+        add: "Add Student",
+        students: "Students Directory",
+        search: "Search Student",
+        update: "Update Student",
+        delete: "Delete Student",
+        deleteAll: "Delete All Students"
+    };
+
+    function showPage(pageId) {
+        document.querySelectorAll(".page").forEach(page => {
+            page.classList.remove("active");
+        });
+
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.classList.toggle("active", link.dataset.page === pageId);
+        });
+
+        const page = document.getElementById(pageId);
+        if (page) page.classList.add("active");
+
+        document.getElementById("pageHeading").textContent =
+            pageTitles[pageId] || "Student Management";
+
+        if (pageId === "students" && typeof fetchAllStudents === "function") {
+            fetchAllStudents();
+        }
+    }
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => showPage(link.dataset.page));
+    });
+</script>
+
+<script src="app.js"></script>
 </body>
 </html>
+
