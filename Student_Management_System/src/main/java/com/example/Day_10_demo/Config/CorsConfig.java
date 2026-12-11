@@ -18,7 +18,7 @@ public class CorsConfig {
             public void addCorsMappings(CorsRegistry registry) {
 
                 registry.addMapping("/**")
-                    .allowedOrigins("http://127.0.0.1:5500")
+                    .allowedOrigins("https://rcssmfrontend-qzanhmb11-charan-2007-26s-projects.vercel.app/")
                     .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                     .allowedHeaders("*");
             }
