@@ -1,4 +1,4 @@
-package com.example.Day_10_demo.Controller;
+package com.example.Student_Management_System.Controller;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,9 +10,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.Student_Management_System.Model.StudentEntity;
+import com.example.Student_Management_System.Service.StudentService;
+
 import java.util.List;
-import com.example.Day_10_demo.Model.StudentEntity;
-import com.example.Day_10_demo.Service.StudentService;
 
 @CrossOrigin ("*")
 @RestController
