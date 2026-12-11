@@ -1,9 +1,11 @@
 package com.example.Day_10_demo.DAO;
 
 import org.springframework.stereotype.Component;
-import java.util.List;
+
 import com.example.Day_10_demo.Model.StudentEntity;
 import com.example.Day_10_demo.Repository.StudentRepository;
+
+import java.util.List;
 
 @Component 
 public class StudentDAO {

@@ -1,4 +1,4 @@
-package com.example.Student_Management_System.Controller;
+package com.example.Day_10_demo.Controller;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
