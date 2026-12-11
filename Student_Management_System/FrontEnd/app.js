@@ -1,4 +1,4 @@
-const BASE_URL = "https://your-app.onrender.com/students";
+const BASE_URL = "https://rcssm.onrender.com/students";
 
 // Track whether the form is currently in Edit mode
 let isEditMode = false;
