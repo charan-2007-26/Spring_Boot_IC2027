@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:9090/students";
+const BASE_URL = "https://your-app.onrender.com/students";
 
 // Track whether the form is currently in Edit mode
 let isEditMode = false;

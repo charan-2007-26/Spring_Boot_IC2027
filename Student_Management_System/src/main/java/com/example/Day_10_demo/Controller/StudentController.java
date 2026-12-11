@@ -14,7 +14,7 @@ import java.util.List;
 import com.example.Day_10_demo.Model.StudentEntity;
 import com.example.Day_10_demo.Service.StudentService;
 
-@CrossOrigin 
+@CrossOrigin ("*")
 @RestController
 @RequestMapping ("/students")
 
