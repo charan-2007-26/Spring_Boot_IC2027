@@ -14,10 +14,10 @@ import jakarta.persistence.Table;
 public class StudentEntity {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
     @Column (nullable = false)
     private String student_name;
-    @Column (nullable = false, unique = true)
+    @Column (nullable = false ,unique = true)
     private String email;
     @Column (nullable = false)
     private String phone_number;
@@ -30,7 +30,7 @@ public class StudentEntity {
     
     private String feeStatus;
     //constructor parameterized
-    public StudentEntity(int id, String student_name, String email, String phone_number, String department, int year,
+    public StudentEntity(Integer id, String student_name, String email, String phone_number, String department, int year,
             LocalDate admission_date, String feeStatus) {
         this.id = id;
         this.student_name = student_name;
@@ -47,7 +47,7 @@ public class StudentEntity {
 
 
     //adding getters and setters to accesses
-    public int getId() {
+    public Integer getId() {
         return id;
     }
     

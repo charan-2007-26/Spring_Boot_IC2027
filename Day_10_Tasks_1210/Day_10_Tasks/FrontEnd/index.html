@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">ACADEMIC DIRECTORY</p>
+        <h1>Student Management</h1>
+      </div>
+      <button type="button" class="secondary-btn refresh-btn" id="refreshBtn">Refresh</button>
+    </header>
+
+    <main>
+      <section class="stats-grid" aria-label="Student summary">
+        <article class="stat-card">
+          <span class="stat-label">Total students</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Fees paid</span>
+          <strong id="paidCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Fees pending</span>
+          <strong id="pendingCount">0</strong>
+        </article>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Student details</p>
+            <h2 id="formTitle">Add a student</h2>
+          </div>
+          <span class="status-pill" id="formMode">New record</span>
+        </div>
+
+        <form id="studentForm">
+          <input type="hidden" id="studentId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="student_name">Student Name</label>
+              <input type="text" id="student_name" placeholder="Enter full name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="student@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone_number">Phone Number</label>
+              <input type="tel" id="phone_number" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+              <label for="department">Department</label>
+              <input type="text" id="department" placeholder="e.g., CSE, ECE, IT" required>
+            </div>
+            <div class="form-group">
+              <label for="year">Year</label>
+              <input type="number" id="year" min="1" max="4" placeholder="1 - 4" required>
+            </div>
+            <div class="form-group">
+              <label for="admission_date">Admission Date</label>
+              <input type="date" id="admission_date" required>
+            </div>
+            <div class="form-group">
+              <label for="feeStatus">Fee Status</label>
+              <select id="feeStatus" required>
+                <option value="">Select fee status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          <div class="button-group">
+            <button type="submit" id="submitBtn">Add Student</button>
+            <button type="button" id="cancelBtn" class="secondary-btn hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel records-panel">
+        <div class="panel-heading records-heading">
+          <div>
+            <p class="section-kicker">Records</p>
+            <h2>Student directory</h2>
+          </div>
+          <span id="recordCount" class="record-count">0 records</span>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-group">
+            <label for="searchId">Search by ID</label>
+            <div class="inline-filter">
+              <input type="number" id="searchId" placeholder="Student ID">
+              <button type="button" onclick="searchById()">Find</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="filterDept">Department</label>
+            <div class="inline-filter">
+              <input type="text" id="filterDept" placeholder="Department">
+              <button type="button" onclick="filterByDepartment()">Filter</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="filterFee">Fee status</label>
+            <div class="inline-filter">
+              <select id="filterFee">
+                <option value="">All statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+              </select>
+              <button type="button" onclick="filterByFeeStatus()">Filter</button>
+            </div>
+          </div>
+          <button type="button" class="secondary-btn show-all-btn" onclick="displayAllStudents()">Show all</button>
+        </div>
+
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Dept</th>
+                <th>Year</th>
+                <th>Admission Date</th>
+                <th>Fee Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr><td colspan="9" class="loading-cell">Loading students...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
